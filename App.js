@@ -1,12 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import { createStaticNavigation, NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SearchScreen from './screens/SearchScreen';
+import ResultShowScreen from './screens/ResultShowScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+  return (<NavigationContainer>
+    <Stack.Navigator screenOptions={{headerTitle:"Mekan Bul"}}>
+      <Stack.Screen name="Search" component={SearchScreen} />
+      <Stack.Screen name="ResultShow" component={ResultShowScreen} />
+    </Stack.Navigator>
+  </NavigationContainer>
+  
   );
 }
 
